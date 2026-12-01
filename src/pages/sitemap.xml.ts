@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getPosts } from '../lib/posts';
 import type { APIRoute } from 'astro';
 import { catUrl } from '../lib/themes';
 import { byMonth } from '../lib/months';
@@ -6,7 +6,7 @@ import { byMonth } from '../lib/months';
 // Google などに記事の一覧を伝えるサイトマップ。トップと全記事（更新日があればそれを最終更新に）
 export const GET: APIRoute = async ({ site }) => {
   const base = import.meta.env.BASE_URL;
-  const posts = await getCollection('posts');
+  const posts = await getPosts();
   const url = (path: string) => new URL(`${base}${path}`, site).href;
   const rows = [
     `<url><loc>${url('')}</loc></url>`,
