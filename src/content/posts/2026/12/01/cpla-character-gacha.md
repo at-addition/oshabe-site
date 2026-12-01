@@ -5,6 +5,7 @@ description: "シープラのキャラクターガチャ10種を売り場の写�
 categories: ["ガチャ", "グッズ", "プチプラ"]
 cover: "../../../../images/2026-11-30-cpla-character-gacha-06.jpg"
 coverPosition: "50% 32%"
+hidden: true
 ---
 
 長い耳が垂れたシュガーバニーズの巾着に、小さな変身アイテムが揺れるプリキュアのめじるし。

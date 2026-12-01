@@ -25,6 +25,9 @@ const posts = defineCollection({
       original: z.string().optional(),
       // 検索結果・共有・RSS に出す説明文。無ければ本文の書き出しから作る（2026-11-06）
       description: z.string().optional(),
+      // 一時的に出さない新しい記事（2026-12-03 本人「ガチャの台紙と POP の写真を外し、薄くなりすぎる記事は非表示に」。AdSense の審査のため）。
+      // true のあいだは一覧・記事ページ・サイトマップから外れる（src/lib/posts.ts）。URL の転送は astro.config.mjs。戻すときは行ごと消す
+      hidden: z.boolean().optional(),
     }),
 });
 
