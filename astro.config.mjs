@@ -52,6 +52,8 @@ export default defineConfig({
     '/2016/11/11/113': '/category/xmas/', '/2016/11/11/114': '/category/xmas/', '/2016/11/18/121': '/category/100均/',
     '/2017/03/03/177': '/category/event/', '/2017/03/03/178': '/category/event/', '/2017/04/04/208': '/category/100均/',
     '/2016/11/18/120/310': '/2016/11/18/120/',
+    // 写真がガチャの台紙ばかりの2本を一時的に出さない（2026-12-03 本人。記事の front matter の hidden）。戻すときはこの2行も消す
+    '/2026/11/05/cpla-capsule-toys': '/category/ガチャ/', '/2026/12/01/cpla-character-gacha': '/category/ガチャ/',
     ...hidden,
     ...oldHidden,
   },
