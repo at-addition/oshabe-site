@@ -6,6 +6,7 @@ import '@fontsource/zen-maru-gothic/900.css';
 import '@fontsource/zen-kaku-gothic-new/400.css';
 import '@fontsource/zen-kaku-gothic-new/700.css';
 import { THEMES, catUrl, hueVars } from '../lib/themes';
+import { getPosts } from '../lib/posts';
 interface Props {
   title?: string;
   description?: string;
@@ -47,7 +48,9 @@ const shortTitle = (s: string) => {
 const translate = (tl: string) => `https://translate.google.com/translate?sl=ja&tl=${tl}&u=${encodeURIComponent(canonical)}`;
 const pageTitle = title ? `${shortTitle(title)} | ${SITE_NAME}` : SITE_NAME;
 // ヘッダーに出すテーマ（よく書いた順）
-const NAV = ['100均', 'USJ', 'ハロウィン', 'クリスマス', 'グッズ'].map((c) => THEMES.find((t) => t.cat === c)!);
+// 記事のあるカテゴリだけ、上から5つ（昔の記事を出さないあいだはハロウィンの記事が無い。2026-12-02）
+const cats = new Set((await getPosts()).flatMap((p) => p.data.categories));
+const NAV = ['100均', 'USJ', 'ハロウィン', 'クリスマス', 'グッズ', 'ガチャ'].filter((c) => cats.has(c)).slice(0, 5).map((c) => THEMES.find((t) => t.cat === c)!);
 ---
 
 <!doctype html>

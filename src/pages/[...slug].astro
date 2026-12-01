@@ -1,5 +1,6 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
+import { getPosts } from '../lib/posts';
 import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
@@ -22,7 +23,7 @@ export async function getStaticPaths() {
       .slice(0, 4)
       .map((x) => x.p);
   }
-  const posts = (await getCollection('posts')).sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+  const posts = (await getPosts()).sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
   // 前後の記事は公開日の順でたどる
   return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, prev: posts[i - 1], next: posts[i + 1], related: relatedOf(post, posts) } }));
 }

@@ -2,9 +2,13 @@
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import imgSizes from './scripts/img-sizes.mjs';
+import { SHOW_OLD } from './src/lib/oldposts.mjs';
 
 // 2026-11-04 に外した記事（本文の薄い30本とインスタ映えの8本。scripts/import.py の HIDDEN_POSTS）の転送先。記事のテーマのカテゴリの一覧へ
 const hidden = JSON.parse(readFileSync(new URL('./scripts/redirects.json', import.meta.url), 'utf-8'));
+// 昔の記事を出さないあいだ（2026-12-02〜、src/lib/oldposts.mjs）の転送先。記事のテーマのカテゴリの一覧へ、無ければトップへ。
+// 行き先が昔の記事や消えたカテゴリだった上の転送も、ここで付け替える（後に書いた方が勝つ）
+const oldHidden = SHOW_OLD ? {} : JSON.parse(readFileSync(new URL('./scripts/redirects_old.json', import.meta.url), 'utf-8'));
 
 // 独自ドメイン oshabe.com の直下に出す（public/CNAME と GitHub の Pages 設定も oshabe.com）。
 // 記事の本文の画像とリンクは相対パスで書いてある（scripts/import.py）ので、site や base を変えても記事は直さなくてよい
@@ -49,5 +53,6 @@ export default defineConfig({
     '/2017/03/03/177': '/category/event/', '/2017/03/03/178': '/category/event/', '/2017/04/04/208': '/category/100均/',
     '/2016/11/18/120/310': '/2016/11/18/120/',
     ...hidden,
+    ...oldHidden,
   },
 });

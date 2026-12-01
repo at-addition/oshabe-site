@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPosts } from '../lib/posts';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { THEMES, hueVars } from '../lib/themes';
@@ -7,7 +7,7 @@ import { FIRST } from '../lib/themes';
 // 当時のマスコットの鳥（design/original/beyan_177x156.png をなぞった SVG）
 import bird from '../assets/beyan.svg?raw';
 
-const posts = (await getCollection('posts')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getPosts()).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const [latest, ...rest] = posts;
 // カテゴリは記事の多い順。テーマの色があるものは色付きで出す
 const counts = new Map<string, number>();

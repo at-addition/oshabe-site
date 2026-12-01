@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPosts } from '../../lib/posts';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import Crumbs from '../../components/Crumbs.astro';
@@ -8,7 +8,7 @@ import { byMonth, monthLabel, monthUrl } from '../../lib/months';
 
 // 月別アーカイブ（/YYYY/MM/）。昔の WordPress と同じ URL。その月の記事を全部 HTML のリンクで並べる（「もっと見る」を使わない）
 export async function getStaticPaths() {
-  const months = byMonth(await getCollection('posts'));
+  const months = byMonth(await getPosts());
   const keys = [...months.keys()];
   return keys.map((ym, i) => ({
     params: { year: ym.slice(0, 4), month: ym.slice(5, 7) },

@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPosts } from '../../lib/posts';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import Crumbs from '../../components/Crumbs.astro';
@@ -8,7 +8,7 @@ import { breadcrumbLd } from '../../lib/crumbs';
 
 // カテゴリごとの記事の一覧（/category/<slug>/）。記事が1本でもあるカテゴリは自動でページになる
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const posts = (await getPosts()).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
   const cats = [...new Set(posts.flatMap((p) => p.data.categories))];
   return cats.map((cat) => ({ params: { slug: catSlug(cat) }, props: { cat, posts: posts.filter((p) => p.data.categories.includes(cat)) } }));
 }
