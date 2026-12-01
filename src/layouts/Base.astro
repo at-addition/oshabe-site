@@ -18,6 +18,9 @@ interface Props {
   jsonld?: Record<string, unknown>;
   /** 404 など、中身の無いページ。広告のコードを入れず、検索に載せない（AdSense は中身の無い画面への広告を認めていない） */
   bare?: boolean;
+  /** 操作や移動のためのページ（お問い合わせ・月別アーカイブ・プライバシーポリシー）。広告のコードを入れない（検索には載せる）。
+   *  AdSense は、運営者のコンテンツの無い画面や、移動・操作を目的とした画面への広告を認めていない（2026-12-02） */
+  noAds?: boolean;
   /** 共有の画像が十分大きい（幅 600px 以上）とき true。昔の記事の画像は幅 300px が多く、大きいカードだとぼやける */
   largeImage?: boolean;
 }
@@ -29,7 +32,7 @@ const SITE_NAME = 'オシャベ';
 const ADSENSE_CLIENT = 'ca-pub-5250963766765858';
 // Google アナリティクス（GA4）の測定 ID（2026-11-07。プロパティ oshabe.com・ウェブ ストリーム「オシャベ」）
 const GA_ID = 'G-JKLRRS37XN';
-const { title, description = '100均や300均、USJ、ガチャ、クリスマスやハロウィンなど季節のグッズを、お店で撮った写真と値段で紹介するブログです。', image, type = 'website', jsonld, bare = false, largeImage = true } = Astro.props;
+const { title, description = '100均や300均、USJ、ガチャ、クリスマスやハロウィンなど季節のグッズを、お店で撮った写真と値段で紹介するブログです。', image, type = 'website', jsonld, bare = false, noAds = false, largeImage = true } = Astro.props;
 const base = import.meta.env.BASE_URL;
 // 検索と SNS 向け。正規の URL と、共有したときのタイトル・説明・画像
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -78,7 +81,7 @@ const NAV = ['100均', 'USJ', 'ハロウィン', 'クリスマス', 'グッズ',
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}site.webmanifest`} />
     <title>{pageTitle}</title>
-    {!bare && <script
+    {!bare && !noAds && <script
       is:inline
       async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}

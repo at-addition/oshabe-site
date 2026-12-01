@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL;
 const total = [...months.values()].reduce((n, p) => n + p.length, 0);
 ---
 
-<Base title="月別アーカイブ" description={`オシャベの全 ${total} 本の記事を、書いた月ごとにたどれる一覧`}>
+<Base noAds title="月別アーカイブ" description={`オシャベの全 ${total} 本の記事を、書いた月ごとにたどれる一覧`}>
   <Crumbs items={[{ name: 'トップ', href: base }, { name: '月別アーカイブ' }]} wide />
   <article>
     <h1>月別アーカイブ</h1>
