@@ -135,7 +135,9 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
 
 - **広告は Google アドセンス。** パブリッシャー ID は `pub-5250963766765858`（運営者の Google アカウント。
   2026-10-24 に「一定期間ご利用がないため無効」だったものを再有効化した）。
-  全ページの `<head>` に `adsbygoogle.js` を入れ、`https://oshabe.com/ads.txt` に同じ ID を出している。
+  記事とトップの `<head>` に `adsbygoogle.js` を入れ、`https://oshabe.com/ads.txt` に同じ ID を出している。
+  カテゴリと月ごとの一覧・月別アーカイブ・運営者情報・お問い合わせ・プライバシーポリシーは `noAds`、404 と転送のページは `bare` で入れない（2026-12-20）。
+  持ち主の確かめ用の `<meta name="google-adsense-account">` は全ページに置く
   ID を変えるときは `Base.astro` の `ADSENSE_CLIENT` と `public/ads.txt` の両方を直す
 - **お問い合わせは Google フォーム**「オシャベ お問い合わせ」（運営者の Google アカウントの持ち物）。
   ログインなしで誰でも送れる。新しい回答はメールで届く。フォームの URL は `contact.astro` の `FORM_URL`

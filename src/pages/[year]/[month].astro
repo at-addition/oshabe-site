@@ -29,7 +29,7 @@ const jsonld = {
 };
 ---
 
-<Base title={`${label}の記事`} description={`オシャベで${label}に書いた記事 ${posts.length} 本。${posts.slice(0, 3).map((p) => p.data.title).join('／')}`} jsonld={jsonld}>
+<Base noAds title={`${label}の記事`} description={`オシャベで${label}に書いた記事 ${posts.length} 本。${posts.slice(0, 3).map((p) => p.data.title).join('／')}`} jsonld={jsonld}>
   <Crumbs items={items} wide />
   <header class="month-head">
     <h1>{label}の記事</h1>
