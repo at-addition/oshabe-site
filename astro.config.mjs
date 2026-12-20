@@ -1,14 +1,44 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import imgSizes from './scripts/img-sizes.mjs';
 import { SHOW_OLD } from './src/lib/oldposts.mjs';
+import { MIN_LIST, countCats } from './src/lib/listmin.mjs';
 
 // 2026-11-04 に外した記事（本文の薄い30本とインスタ映えの8本。scripts/import.py の HIDDEN_POSTS）の転送先。記事のテーマのカテゴリの一覧へ
 const hidden = JSON.parse(readFileSync(new URL('./scripts/redirects.json', import.meta.url), 'utf-8'));
 // 昔の記事を出さないあいだ（2026-12-02〜、src/lib/oldposts.mjs）の転送先。記事のテーマのカテゴリの一覧へ、無ければトップへ。
 // 行き先が昔の記事や消えたカテゴリだった上の転送も、ここで付け替える（後に書いた方が勝つ）
 const oldHidden = SHOW_OLD ? {} : JSON.parse(readFileSync(new URL('./scripts/redirects_old.json', import.meta.url), 'utf-8'));
+
+// 外した記事の転送のうち、行き先が読者の目的に合わないもの（トップ・記事の無いカテゴリ・記事が MIN_LIST 本に届かない一覧）は転送せず、
+// 404 にする（2026-12-20。USJ の一覧は記事1本なのに昔の USJ の記事 68本が送られていた）。中身の無い転送のページを何百も見せない。
+// 記事の URL から一覧やトップへの転送だけが対象。記事から記事への転送（日付の付け直し）と、昔のカテゴリの一覧の転送は残す。
+// 記事が増えて一覧が MIN_LIST に届けば、その一覧への転送は自動で戻る。昔の記事を戻す（SHOW_OLD）と記事そのものが出るので転送は要らない
+const SLUGS = { USJ: 'usj', クリスマス: 'xmas', プチプラ: 'puchipura', グッズ: 'goods', イベント: 'event' }; // src/lib/themes.ts の SLUGS と同じ
+const okLists = new Set(
+  [...countCats(fileURLToPath(new URL('./src/content/posts', import.meta.url)))]
+    .filter(([, n]) => n >= MIN_LIST)
+    .map(([c]) => `/category/${SLUGS[c] ?? c}/`),
+);
+// 記事の URL は /年/月/日/… のほか、昔の記事の名前付きの URL（/usj_amex2・/halloween2016 など）もある。一覧とフィードとサイトマップ以外を記事とみなす
+const isPost = (from) => !from.startsWith('/category/') && !['/feed', '/sitemap'].includes(from);
+/** 転送の表から、記事から合わない行き先への転送を外す。行き先がさらに転送されるときは最後の行き先で見る */
+function keepUseful(table) {
+  const norm = (u) => (u.endsWith('/') ? u : u + '/');
+  const last = (to) => {
+    for (let i = 0; i < 5 && table[to.replace(/\/$/, '')]; i++) to = table[to.replace(/\/$/, '')];
+    return norm(decodeURI(to.replace('https://oshabe.com', '')));
+  };
+  return Object.fromEntries(
+    Object.entries(table).filter(([from, to]) => {
+      if (!isPost(from)) return true;
+      const end = last(to);
+      return !(end === '/' || (end.startsWith('/category/') && !okLists.has(end)));
+    }),
+  );
+}
 
 // 独自ドメイン oshabe.com の直下に出す（public/CNAME と GitHub の Pages 設定も oshabe.com）。
 // 記事の本文の画像とリンクは相対パスで書いてある（scripts/import.py）ので、site や base を変えても記事は直さなくてよい
@@ -24,7 +54,7 @@ export default defineConfig({
   vite: { build: { assetsInlineLimit: (file) => (/\.(woff2?|ttf)$/.test(file) ? false : undefined) } },
   // 昔の WordPress の URL（RSS とサイトマップのページ）を今のページへ送る
   // 今は出していないカテゴリ（芸能・漫画・家電・雑学）の一覧はトップへ
-  redirects: {
+  redirects: keepUseful({
     // 転送先はサイトの外の形（絶対 URL）で書く。'/rss.xml' だと trailingSlash で無いページ /rss.xml/ へ送ってしまう（2026-11-06）
     '/feed': 'https://oshabe.com/rss.xml', '/sitemap': '/',
     '/category/news': '/', '/category/未分類': '/', '/category/漫画': '/', '/category/家電': '/', '/category/雑学': '/',
@@ -56,5 +86,5 @@ export default defineConfig({
     '/2026/11/05/cpla-capsule-toys': '/category/ガチャ/', '/2026/12/01/cpla-character-gacha': '/category/ガチャ/',
     ...hidden,
     ...oldHidden,
-  },
+  }),
 });

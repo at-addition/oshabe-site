@@ -210,6 +210,7 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
 - 記事の最後に「あわせて読みたい」（カテゴリの重なりが多い順に4本）
 - カテゴリの一覧 `/category/<名前>/`（昔の WordPress と同じ URL。英字の名前は `src/lib/themes.ts` の SLUGS）。記事にはパンくず（構造化データにも）
 - 昔の `/feed/`・`/sitemap/`・出していないカテゴリの一覧は `astro.config.mjs` の redirects で今のページへ
+- 外した記事の URL の転送は、行き先がトップ・記事の無いカテゴリ・記事が3本（`src/lib/listmin.mjs` の `MIN_LIST`）に届かない一覧になるものを外し、404 にする（`astro.config.mjs` の `keepUseful`、2026-12-20。読者の目的に合わない一覧へ送らない）。記事から記事への転送と、昔のカテゴリの一覧の転送は残す。一覧の記事が増えて3本に届けば、その一覧への転送は自動で戻る
 - 閉店・移転した店や無くなったページへのリンクには注記を書き添える（表は `scripts/link_notes.tsv`、取り込みで付く）。PONEY の招待リンクはアフィリエイトと同じ扱い
 - トップにタイトルの検索窓（?q=）。画像の無い記事のカードはマスコットの板
 - カテゴリの一覧も最初の24本だけ HTML に入れ、「もっと見る」で `/cards.json`（全記事）から足す（`src/lib/cardlist.ts`、トップと共通）
