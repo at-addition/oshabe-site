@@ -1,3 +1,5 @@
+import { MIN_LIST } from './listmin.mjs';
+
 // 記事のカテゴリから、カードのバッジと色に使う「テーマ」を1つ決める（上にあるほど優先）。
 // 色はバッジ・見出しの帯・画像が無いときの背景に使う
 export interface Theme {
@@ -39,6 +41,17 @@ export { excerpt } from './excerpt';
 
 // トップの一覧で最初から HTML に入れる本数（残りは cards.json から読む）
 export const FIRST = 24;
+
+// カテゴリの一覧を「入口」として扱う本数の下限（2026-12-20）。これより少ないカテゴリは、ヘッダー・運営者情報・404 の入口に出さず、
+// 一覧のページは検索に載せない（noindex）・サイトマップにも入れない。1〜2本だけの一覧は中身の薄いページになるため（AdSense の審査）。
+// 記事が増えて下限に届けば、どれも自動で戻る。下限の値は src/lib/listmin.mjs（astro.config.mjs からも読めるように .mjs に置く）
+export { MIN_LIST };
+/** 記事の本数がカテゴリの一覧の下限に届いているカテゴリ */
+export const mainCats = (posts: { data: { categories: string[] } }[]) => {
+  const n = new Map<string, number>();
+  for (const c of posts.flatMap((p) => p.data.categories)) n.set(c, (n.get(c) ?? 0) + 1);
+  return new Set([...n].filter(([, k]) => k >= MIN_LIST).map(([c]) => c));
+};
 
 // カテゴリの一覧ページの URL（/category/<slug>/）。昔の WordPress と同じにして、検索結果や他のサイトに残るリンクを生かす。
 // 英字だったものだけ表に書き、ほかはカテゴリ名そのまま

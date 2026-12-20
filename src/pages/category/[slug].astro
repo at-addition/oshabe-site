@@ -3,10 +3,11 @@ import { getPosts } from '../../lib/posts';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import { THEMES, catSlug, catUrl, FIRST, hueVars } from '../../lib/themes';
+import { THEMES, catSlug, catUrl, FIRST, MIN_LIST, hueVars } from '../../lib/themes';
 import { breadcrumbLd } from '../../lib/crumbs';
 
-// カテゴリごとの記事の一覧（/category/<slug>/）。記事が1本でもあるカテゴリは自動でページになる
+// カテゴリごとの記事の一覧（/category/<slug>/）。記事が1本でもあるカテゴリは自動でページになる（記事のバッジとパンくずの行き先）。
+// 記事が下限（themes.ts の MIN_LIST）に届かない一覧は検索に載せない（2026-12-20）
 export async function getStaticPaths() {
   const posts = (await getPosts()).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
   const cats = [...new Set(posts.flatMap((p) => p.data.categories))];
@@ -26,7 +27,7 @@ const jsonld = {
 };
 ---
 
-<Base noAds title={`${cat}の記事`} description={`オシャベの「${cat}」の記事 ${posts.length} 本を、新しい順に写真つきで並べています。${posts.slice(0, 2).map((p) => p.data.title).join('／')}`} jsonld={jsonld}>
+<Base noAds noindex={posts.length < MIN_LIST} title={`${cat}の記事`} description={`オシャベの「${cat}」の記事 ${posts.length} 本を、新しい順に写真つきで並べています。${posts.slice(0, 2).map((p) => p.data.title).join('／')}`} jsonld={jsonld}>
   <Crumbs items={items} wide />
   <header class="cat-head" style={hueVars(hue)}>
     <h1>{cat}</h1>

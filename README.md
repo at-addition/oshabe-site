@@ -137,6 +137,8 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
   2026-10-24 に「一定期間ご利用がないため無効」だったものを再有効化した）。
   記事とトップの `<head>` に `adsbygoogle.js` を入れ、`https://oshabe.com/ads.txt` に同じ ID を出している。
   カテゴリと月ごとの一覧・月別アーカイブ・運営者情報・お問い合わせ・プライバシーポリシーは `noAds`、404 と転送のページは `bare` で入れない（2026-12-20）。
+  記事が3本（`src/lib/listmin.mjs` の `MIN_LIST`）に届かないカテゴリの一覧は、ヘッダー・運営者情報・404 の入口に出さず、
+  noindex にしてサイトマップからも外す（2026-12-20。USJ・ガチャが1本、300均が2本だった。記事が増えれば自動で戻る）
   持ち主の確かめ用の `<meta name="google-adsense-account">` は全ページに置く
   ID を変えるときは `Base.astro` の `ADSENSE_CLIENT` と `public/ads.txt` の両方を直す
 - **お問い合わせは Google フォーム**「オシャベ お問い合わせ」（運営者の Google アカウントの持ち物）。
