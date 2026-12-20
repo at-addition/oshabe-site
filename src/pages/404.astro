@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { THEMES, catUrl, hueVars } from '../lib/themes';
+import { THEMES, catUrl, hueVars, mainCats } from '../lib/themes';
+import { getPosts } from '../lib/posts';
 const base = import.meta.env.BASE_URL;
-// よく書いたカテゴリへの入口
-const cats = ['100均', 'USJ', 'ハロウィン', 'クリスマス', 'グッズ', 'バレンタイン'].map((c) => ({ c, hue: THEMES.find((t) => t.cat === c)?.hue }));
+// よく書いたカテゴリへの入口。記事が下限（themes.ts の MIN_LIST）以上あるものだけ（無いカテゴリや1〜2本の一覧へ送らない。2026-12-20）
+const has = mainCats(await getPosts());
+const cats = ['100均', 'USJ', 'ハロウィン', 'クリスマス', 'グッズ', 'バレンタイン', 'プチプラ', 'イベント'].filter((c) => has.has(c)).map((c) => ({ c, hue: THEMES.find((t) => t.cat === c)?.hue }));
 ---
 
 <Base title="ページが見つかりません" description="お探しのページは見つかりませんでした。" bare>
