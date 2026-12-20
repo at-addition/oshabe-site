@@ -18,8 +18,10 @@ interface Props {
   jsonld?: Record<string, unknown>;
   /** 404 など、中身の無いページ。広告のコードを入れず、検索に載せない（AdSense は中身の無い画面への広告を認めていない） */
   bare?: boolean;
-  /** 操作や移動のためのページ（お問い合わせ・月別アーカイブ・プライバシーポリシー）。広告のコードを入れない（検索には載せる）。
-   *  AdSense は、運営者のコンテンツの無い画面や、移動・操作を目的とした画面への広告を認めていない（2026-12-02） */
+  /** 操作や移動のためのページ（お問い合わせ・月別アーカイブ・プライバシーポリシー・運営者情報、
+   *  カテゴリと月ごとの記事の一覧）。広告のコードを入れない（検索には載せる）。
+   *  AdSense は、運営者のコンテンツの無い画面や、移動・操作を目的とした画面への広告を認めていない（2026-12-02、一覧は 2026-12-20）。
+   *  一覧はページの種類で付けているので、カテゴリや月が増えても広告は出ない。トップはサイトの入口として広告のコードを残す */
   noAds?: boolean;
   /** 共有の画像が十分大きい（幅 600px 以上）とき true。昔の記事の画像は幅 300px が多く、大きいカードだとぼやける */
   largeImage?: boolean;
@@ -81,6 +83,8 @@ const NAV = ['100均', 'USJ', 'ハロウィン', 'クリスマス', 'グッズ',
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}site.webmanifest`} />
     <title>{pageTitle}</title>
+    <!-- アドセンスのサイトの持ち主の確かめ。広告を出さないページにも置く（広告の配信とは別。2026-12-20） -->
+    <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
     {!bare && !noAds && <script
       is:inline
       async
