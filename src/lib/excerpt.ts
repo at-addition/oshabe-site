@@ -1,5 +1,5 @@
 // Markdown の本文から、説明文（検索結果・共有・RSS・一覧のカード）に使う短い抜き出しを作る。
-// ハジエッセイ（hazieta-site）とオシャベ（oshabe-site）で同じファイル。片方を直したらもう片方も直す（README の「もう1つのサイトと共通のファイル」）
+// もう1つのサイトと同じファイル。片方を直したらもう片方も直す（README の「もう1つのサイトと共通のファイル」）
 export function excerpt(body: string | undefined, len = 70): string {
   const text = (body ?? '')
     // 説明にしない行: 他の年の記事への案内や更新の注記（↓↓↓2018年版はこちら↓↓↓・※９月１２日更新・▼…）、

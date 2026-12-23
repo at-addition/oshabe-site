@@ -1,6 +1,6 @@
 """ビルドした dist の HTML から、サイト内を指すリンク・画像・転送先が dist に実在するかを調べる。
 
-    python3 -I scripts/check_links.py dist / oshabe.com      （ハジエッセイは dist /hazieta-site/ at-addition.github.io）
+    python3 -I scripts/check_links.py <dist> <base> <ドメイン>      （渡す値はサイトごとに違う。check.yml にある）
 
 見るのは href・src・srcset と、転送のページ（meta refresh）の行き先。3つ目の引数のドメインへの絶対 URL もサイト内として見る。ほかのサイトは見ない。
 見つかったら一覧を出して 1 で終わる（GitHub Actions を赤にする）。.github/workflows/check.yml が PR のたびに動かす。

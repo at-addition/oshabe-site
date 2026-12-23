@@ -1,7 +1,7 @@
 # oshabe-site
 
 ブログ「オシャベ」（100均・USJ・季節のイベント）のサイト。**https://oshabe.com/** で公開している。
-Astro で作り、GitHub Pages に出す。`hazieta-site` と同じ作り。
+Astro で作り、GitHub Pages に出す。
 
 - 2016〜2019年に書いた記事は、元のサーバーのデータが残っていなかったので Wayback Machine から取り出して復元した（2026-10-24）。
   記事の URL は元のサイトと同じ（`/2017/05/25/257/` など）
@@ -18,7 +18,7 @@ Astro で作り、GitHub Pages に出す。`hazieta-site` と同じ作り。
 | `src/pages/` | 一覧（`index.astro`）・記事（`[...slug].astro`）・404・プライバシーポリシー（`privacy.astro`）・お問い合わせ（`contact.astro`） |
 | `src/components/PostCard.astro` | 一覧のカード（画像・テーマのバッジ・日付・タイトル・抜き出し） |
 | `src/lib/themes.ts` | カテゴリから決める「テーマ」（USJ・ディズニー・ハロウィン・100均など）と色 |
-| `src/lib/excerpt.ts` | 本文から説明文を抜き出す処理（ハジエッセイと同じファイル） |
+| `src/lib/excerpt.ts` | 本文から説明文を抜き出す処理（もう1つのサイトと同じファイル） |
 | `src/assets/beyan.svg` | トップのマスコットの鳥（なぞった SVG） |
 | `src/layouts/Base.astro` | 全ページ共通の枠（サイト名・説明文・フッター・色・アドセンスのコード） |
 | `public/CNAME` | 独自ドメイン `oshabe.com` |
@@ -148,7 +148,7 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
 
 ## もう1つのサイトと共通のファイル（2026-11-07）
 
-ハジエッセイ（`hazieta-site`）とオシャベ（`oshabe-site`）は同じ作りで、次のファイルは中身をそろえている。
+同じ作りのサイトがもう1つあり、次のファイルは中身をそろえている。
 **片方を直したら、もう片方も続けて直す。** 直さないときは、その理由をこの節に書く。
 
 | ファイル | そろえているもの |
@@ -158,8 +158,8 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
 | `scripts/check_exif.py` | 画像に位置情報などの撮影情報が残っていないかの検査（中身は同じ。PR の検査と公開の前、オシャベは auto-pr.yml でも。2026-11-14） |
 | `.github/workflows/check.yml` | PR のたびに撮影情報の検査・ビルド・リンク切れの検査（違いは `check_links.py` に渡す base とドメインだけ） |
 | `.github/workflows/deploy.yml` | 公開（月1回の定期ビルドと、時間切れのときの出し直し） |
-| `.github/dependabot.yml` | 依存の更新の知らせ（月1回） |
-| `scripts/fill_alt.py` | 画像の説明を付ける（オシャベは商品名の行も使う。ハジエッセイは題だけ） |
+| `.github/dependabot.yml`・`.gitattributes` | 依存の更新の知らせ（月1回）と、その PR で `package.json` が全行の差分にならないようにする改行の設定 |
+| `scripts/fill_alt.py` | 画像の説明を付ける（このサイトは商品名の行も使う。もう1つのサイトは題だけ） |
 | `src/layouts/Base.astro` | 「本文へ」のリンク・構造化データの `</script>` よけ・404 の noindex・翻訳ボタン・X のカードの大きさ（色・ロゴ・広告はサイトごと） |
 | `scripts/import.py` | 取り込みの片付け（空の見出し・「\|」の段落・見出しの段・URL のままのリンクの文字）。取り込み元や外す記事はサイトごと |
 
@@ -172,7 +172,7 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
 
 **例外: `claude/<依頼ID>`**（2026-11-03〜）。Claude_作業依頼（所有者だけが送れるフォームから起動する Claude の routine）が記事を push するブランチ。
 ふだんは所有者が PR を作る。依頼で「PR まで作って」とされたときは、routine が最後の commit に `[PR作成]` を付け、
-`auto-pr.yml` が PR を作る（差分が `src/content/posts/` と `src/content/images/` の外にあれば止まる）。マージは所有者が行う。
+`auto-pr.yml` が PR を作る（差分が `src/content/posts/` と `src/content/images/` の外にあるとき、ビルドやリンク切れの検査が通らないときは止まる）。マージは所有者が行う。
 
 ## 踏んだこと
 
@@ -186,6 +186,10 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
   1.2.19 までは止められない。`package.json` の `overrides` で rolldown を `1.2.19` にそろえている（astro は `^1.2.16`、vite は `~1.2.14` を求めていて、どちらも満たす。GitHub Actions も同じ版でビルドする）。
   astro か vite が 1.3 以上を求めるようになったら、`overrides` を外して手元で読み込めるか確かめる（`node -e "require('@rolldown/binding-win32-x64-msvc')"`）。
   lock を直すときは、`node_modules/astro/node_modules/rolldown` の古い行が残ると overrides が効かないので、その行を消してから `npm install`
+- **依存の更新の PR（Dependabot、月1回）は、GitHub の検査が通っても、手元の Windows で `npm ci` と `npm run build` が通るのを見てからマージする**（2026-12-23）。
+  検査は Linux なので、Windows 用の部品が Smart App Control に止められること（`Cannot find native binding`）に気づけない。
+  Astro 7.4.13 は通り、7.5.2 は `@astrojs/compiler-binding` 0.6.0 が止められた。止められた版の PR は閉じてよい（次の版が出ればまた知らせが来る）
+  （このとき rolldown は 1.5.1 が読めた。次に上げるときは `overrides` を外せるか試す）
 
 ## 公開の前に見たこと（2026-10-24）
 

@@ -1,5 +1,8 @@
 * text=auto eol=crlf
 
+# Dependabot は取り出したときの改行のままコミットする。CRLF で取り出すと全行が差分になるので、ここだけ LF にする（2026-12-23）
+package.json text=auto eol=lf
+
 *.ps1 text eol=crlf
 *.bat text eol=crlf
 *.cmd text eol=crlf
