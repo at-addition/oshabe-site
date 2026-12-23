@@ -17,6 +17,10 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Python（.pyc には置き場所のパスが入る）
+__pycache__/
+*.pyc
+
 # macOS-specific files
 .DS_Store
 

@@ -43,6 +43,8 @@ jobs:
       - run: npm ci
       - run: python3 scripts/fill_alt.py
       - run: npm run build
+      # この workflow が作る PR では check.yml が承認待ちで止まる。同じ検査をここで済ませ、リンク切れがあれば PR を作らない（2026-12-23）
+      - run: python3 -I scripts/check_links.py dist / oshabe.com
 
       # 作者が github-actions になり、スマホのアプリの「自分の PR」に出ないので、所有者を担当に付ける（「Assigned」と通知に出る）
       - name: PR を作る（マージはしない）
@@ -52,4 +54,4 @@ jobs:
         run: |
           title=$(git log -1 --format=%s | sed 's/ *\[PR作成\]//')
           gh pr view "$BRANCH" >/dev/null 2>&1 || gh pr create --base main --head "$BRANCH" --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" \
-            --body "記事と画像の点検・ビルドが完了しました。Checks と記事の内容を確認し、マージすると公開されます。"
+            --body "記事と画像の点検・ビルド・リンク切れの検査が完了しました。記事の内容を確認し、マージすると公開されます。下の Check は承認待ちのままで構いません（同じ検査は済んでいます）。"
