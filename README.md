@@ -186,6 +186,10 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
   1.2.19 までは止められない。`package.json` の `overrides` で rolldown を `1.2.19` にそろえている（astro は `^1.2.16`、vite は `~1.2.14` を求めていて、どちらも満たす。GitHub Actions も同じ版でビルドする）。
   astro か vite が 1.3 以上を求めるようになったら、`overrides` を外して手元で読み込めるか確かめる（`node -e "require('@rolldown/binding-win32-x64-msvc')"`）。
   lock を直すときは、`node_modules/astro/node_modules/rolldown` の古い行が残ると overrides が効かないので、その行を消してから `npm install`
+- **依存の更新の PR（Dependabot、月1回）は、GitHub の検査が通っても、手元の Windows で `npm ci` と `npm run build` が通るのを見てからマージする**（2026-12-23）。
+  検査は Linux なので、Windows 用の部品が Smart App Control に止められること（`Cannot find native binding`）に気づけない。
+  Astro 7.4.13 は通り、7.5.2 は `@astrojs/compiler-binding` 0.6.0 が止められた。止められた版の PR は閉じてよい（次の版が出ればまた知らせが来る）
+  （このとき rolldown は 1.5.1 が読めた。次に上げるときは `overrides` を外せるか試す）
 
 ## 公開の前に見たこと（2026-10-24）
 
