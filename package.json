@@ -12,7 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@fontsource/zen-kaku-gothic-new": "^5.3.1",
+    "@fontsource/zen-kaku-gothic-new": "^6.0.1",
     "@fontsource/zen-maru-gothic": "^6.0.1",
     "astro": "^7.4.13"
   },
