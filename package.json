@@ -14,9 +14,6 @@
   "dependencies": {
     "@fontsource/zen-kaku-gothic-new": "^6.0.1",
     "@fontsource/zen-maru-gothic": "^6.0.1",
-    "astro": "^7.4.13"
-  },
-  "overrides": {
-    "rolldown": "1.2.19"
+    "astro": "^7.5.4"
   }
 }

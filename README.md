@@ -182,14 +182,13 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
   重なった片方は、本来は別の画像だった可能性がある
 - **Astro 7 は `markdown.rehypePlugins` が既定で使えない**（Markdown の処理系が替わった）。画像とリンクを相対パスにして避けた
 - **Markdown の中の相対パスの画像は `.md` から見たファイルとして取り込まれる。** 無いとビルドが止まる
-- **Windows の手元では、rolldown 1.3 系の Windows 用の部品が Smart App Control に止められ、ビルドが `Cannot find native binding` で止まった**（2026-11-16〜18）。
-  1.2.19 までは止められない。`package.json` の `overrides` で rolldown を `1.2.19` にそろえている（astro は `^1.2.16`、vite は `~1.2.14` を求めていて、どちらも満たす。GitHub Actions も同じ版でビルドする）。
-  astro か vite が 1.3 以上を求めるようになったら、`overrides` を外して手元で読み込めるか確かめる（`node -e "require('@rolldown/binding-win32-x64-msvc')"`）。
-  lock を直すときは、`node_modules/astro/node_modules/rolldown` の古い行が残ると overrides が効かないので、その行を消してから `npm install`
+- **Windows の手元では、新しい版の部品（`.node`）が Smart App Control に止められ、ビルドが `Cannot find native binding` で止まることがある。**
+  2026-11 に rolldown 1.3 系、2026-12 に `@astrojs/compiler-binding` 0.6.0（Astro 7.5.2）が止められた。同じ 0.6.0 が 2027-01-01 には読めたので、日を置くと通ることがある。
+  rolldown は `package.json` の `overrides` で 1.2.19 にそろえていたが、Astro 7.5.4 は 1.5 系、vite 8.4 は 1.6 系を求め、古い版のままではビルドが止まるので、2027-01-01 に外した。
+  また止められたら、`package.json` と `package-lock.json` を、最後にビルドが通った版へセットで戻し、`npm ci` と `npm run build` で確かめる。
+  rolldown は astro と vite で求める版が違う（1.5 系と 1.6 系）ので、`overrides` で1つの版にそろえない
 - **依存の更新の PR（Dependabot、月1回）は、GitHub の検査が通っても、手元の Windows で `npm ci` と `npm run build` が通るのを見てからマージする**（2026-12-23）。
-  検査は Linux なので、Windows 用の部品が Smart App Control に止められること（`Cannot find native binding`）に気づけない。
-  Astro 7.4.13 は通り、7.5.2 は `@astrojs/compiler-binding` 0.6.0 が止められた。止められた版の PR は閉じてよい（次の版が出ればまた知らせが来る）
-  （このとき rolldown は 1.5.1 が読めた。次に上げるときは `overrides` を外せるか試す）
+  検査は Linux なので、Windows 用の部品が止められることに気づけない。止められた版の PR は閉じてよい（次の版が出ればまた知らせが来る）
 
 ## 公開の前に見たこと（2026-10-24）
 
