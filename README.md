@@ -185,7 +185,8 @@ gh api -X PUT repos/at-addition/oshabe-site/pages -f cname=oshabe.com
 - **Windows の手元では、新しい版の部品（`.node`）が Smart App Control に止められ、ビルドが `Cannot find native binding` で止まることがある。**
   2026-11 に rolldown 1.3 系、2026-12 に `@astrojs/compiler-binding` 0.6.0（Astro 7.5.2）が止められた。同じ 0.6.0 が 2027-01-01 には読めたので、日を置くと通ることがある。
   rolldown は `package.json` の `overrides` で 1.2.19 にそろえていたが、Astro 7.5.4 は 1.5 系、vite 8.4 は 1.6 系を求め、古い版のままではビルドが止まるので、2027-01-01 に外した。
-  また止められたら、前の版に戻すか、`overrides` で読める版にそろえる（astro と vite が求める範囲の中で）。読めるかは `node -e "require('@rolldown/binding-win32-x64-msvc')"` で確かめる
+  また止められたら、`package.json` と `package-lock.json` を、最後にビルドが通った版へセットで戻し、`npm ci` と `npm run build` で確かめる。
+  rolldown は astro と vite で求める版が違う（1.5 系と 1.6 系）ので、`overrides` で1つの版にそろえない
 - **依存の更新の PR（Dependabot、月1回）は、GitHub の検査が通っても、手元の Windows で `npm ci` と `npm run build` が通るのを見てからマージする**（2026-12-23）。
   検査は Linux なので、Windows 用の部品が止められることに気づけない。止められた版の PR は閉じてよい（次の版が出ればまた知らせが来る）
 
